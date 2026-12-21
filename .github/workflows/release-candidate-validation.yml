@@ -88,7 +88,6 @@ jobs:
           PY
 
   wheel-target-validation:
-    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -112,9 +111,6 @@ jobs:
           - runner: ubuntu-latest
             target: riscv64gc-unknown-linux-musl
             manylinux: musllinux_1_2
-          - runner: macos-13
-            target: x86_64-apple-darwin
-            manylinux: off
           - runner: macos-14
             target: aarch64-apple-darwin
             manylinux: off
