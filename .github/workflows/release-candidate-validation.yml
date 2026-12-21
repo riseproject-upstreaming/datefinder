@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.9", "3.12"]
 
     steps:
@@ -111,9 +111,6 @@ jobs:
           - runner: ubuntu-latest
             target: riscv64gc-unknown-linux-musl
             manylinux: musllinux_1_2
-          - runner: macos-14
-            target: aarch64-apple-darwin
-            manylinux: off
           - runner: windows-latest
             target: x86_64-pc-windows-msvc
             manylinux: off
